@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio - Rizki Ardiansyah</title>
+  <style>
+    /* RESET & DASAR */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      background-color: #08040d;
+      color: #ffffff;
+      line-height: 1.6;
+      overflow-x: hidden;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* BACKGROUND SPRINKLES */
+    .bg-sprinkles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      background: 
+        radial-gradient(circle at 20% 20%, rgba(147, 51, 234, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(88, 28, 135, 0.12) 0%, transparent 40%);
+    }
+
+    .sprinkle {
+      position: fixed;
+      width: 3px;
+      height: 3px;
+      background: rgba(192, 132, 252, 0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: float 8s infinite ease-in-out;
+      z-index: 0;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.2; }
+      50% { transform: translateY(-30px) scale(1.4); opacity: 0.7; }
+    }
+
+    /* OPENING SCREEN HEBOH (WELCOME EFEK NEON & LIGHTNING) */
+    #welcome-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #180933 0%, #08040d 80%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.8s ease, visibility 0.8s;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .welcome-icon {
+      font-size: 50px;
+      margin-bottom: 10px;
+      animation: lightningShock 0.8s infinite alternate;
+      filter: drop-shadow(0 0 20px #a855f7);
+    }
+
+    .welcome-text {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #ffffff 0%, #c084fc 50%, #9333ea 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+      animation: pulseGlow 1.2s infinite alternate;
+    }
+
+    .welcome-sub {
+      color: #e9d5ff;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      padding: 6px 16px;
+      border-radius: 20px;
+      background: rgba(147, 51, 234, 0.15);
+      box-shadow: 0 0 15px rgba(147, 51, 234, 0.3);
+    }
+
+    @keyframes lightningShock {
+      0% { transform: scale(0.9) rotate(-5deg); filter: drop-shadow(0 0 10px #a855f7); }
+      100% { transform: scale(1.15) rotate(5deg); filter: drop-shadow(0 0 30px #e9d5ff); }
+    }
+
+    @keyframes pulseGlow {
+      0% { opacity: 0.8; transform: translateY(0); }
+      100% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    /* CONTAINER UTAMA */
+    .app-container {
+      position: relative;
+      z-index: 1;
+      padding: 0 15px 60px 15px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 10px;
+      position: sticky;
+      top: 0;
+      background: rgba(8, 4, 13, 0.95);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      border-bottom: 1px solid rgba(147, 51, 234, 0.2);
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lightning-icon {
+      color: #c084fc;
+      filter: drop-shadow(0 0 6px #9333ea);
+      animation: glow 1.8s infinite alternate;
+    }
+
+    @keyframes glow {
+      0% { opacity: 0.7; filter: drop-shadow(0 0 2px #a855f7); }
+      100% { opacity: 1; filter: drop-shadow(0 0 10px #c084fc); }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: #94a3b8;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-btn.active, .nav-btn:active {
+      color: #ffffff;
+      background: rgba(147, 51, 234, 0.3);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 25px 10px 35px 10px;
+    }
+
+    .badge-lightning {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, rgba(20, 10, 35, 0.9), rgba(45, 15, 75, 0.9));
+      color: #e9d5ff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      margin-bottom: 18px;
+    }
+
+    /* PERBAIKAN JUDUL: LEBIH RENDAH HATI & PROFESIONAL */
+    .hero-subhead {
+      font-size: 14px;
+      font-weight: 700;
+      color: #c084fc;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #c084fc 0%, #a855f7 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: #cbd5e1;
+      font-size: 13.5px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      background: rgba(18, 10, 32, 0.6);
+      padding: 15px;
+      border-radius: 12px;
+      border-left: 3px solid #a855f7;
+    }
+
+    .motivation-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 25px;
+    }
+
+    .motivation-tags span {
+      background: #120924;
+      color: #d8b4fe;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      border: 1px solid #2a164d;
+    }
+
+    /* BUTTONS */
+    .hero-buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #9333ea, #6b21a8);
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(147, 51, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #120924;
+      color: #ffffff;
+      border: 1px solid #2a164d;
+    }
+
+    /* SECTIONS */
+    .section-block {
+      padding: 35px 10px 10px 10px;
+      border-top: 1px solid rgba(147, 51, 234, 0.15);
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      color: #64748b;
+      font-size: 12.5px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: #110822;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid #261347;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      color: #f1f5f9;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: #94a3b8;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+    }
+
+    /* SERTIFIKAT DIGITAL */
+    .cert-card {
+      background: linear-gradient(145deg, #160a2c, #0a0414);
+      border: 1.5px solid #d97706;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 15px;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(217, 119, 6, 0.15);
+    }
+
+    .cert-badge {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #f59e0b;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cert-title {
+      font-size: 16px;
+      color: #fef3c7;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cert-desc {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .cert-date {
+      font-size: 11px;
+      color: #94a3b8;
+      border-top: 1px dashed rgba(217, 119, 6, 0.3);
+      padding-top: 8px;
+    }
+
+    /* KONTAK ITEM */
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #180c30;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #2a164d;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+    }
+
+    .contact-action {
+      color: #c084fc;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* MODAL CV */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      z-index: 10000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: #120826;
+      border: 1px solid #a855f7;
+      padding: 20px;
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .modal-content h3 {
+      color: #c084fc;
+      margin-bottom: 10px;
+    }
+
+    .modal-content p {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND SPRINKLES -->
+  <div class="bg-sprinkles"></div>
+  <div class="sprinkle" style="top: 15%; left: 20%;"></div>
+  <div class="sprinkle" style="top: 35%; left: 75%;"></div>
+  <div class="sprinkle" style="top: 65%; left: 30%;"></div>
+
+  <!-- OPENING SCREEN HEBOH -->
+  <div id="welcome-screen">
+    <div class="welcome-icon">⚡</div>
+    <div class="welcome-text">Selamat Datang</div>
+    <div class="welcome-sub">Portofolio Rizki Ardiansyah</div>
+  </div>
+
+  <div class="app-container">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo">
+        Rizki<span class="lightning-icon">⚡</span><span style="color:#a855f7;">.</span>
+      </div>
+      <div class="nav-links">
+        <button class="nav-btn active" onclick="scrollToSection('home', this)">Home</button>
+        <button class="nav-btn" onclick="scrollToSection('about', this)">About</button>
+        <button class="nav-btn" onclick="scrollToSection('certs', this)">Sertifikat</button>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+      <div class="badge-lightning">
+        <span class="lightning-icon">⚡</span> Ready to Support & Collaborate
+      </div>
+
+      <!-- HEADING RENDAH HATI TAPI PROFESIONAL -->
+      <div class="hero-subhead">Adaptable & Solution-Oriented</div>
+      <h1>Problem <span>Solver</span></h1>
+
+      <div class="hero-desc">
+        Individu berintegritas dan disiplin yang siap menjadi <strong>penghubung harmonis antarrekan kerja</strong>. Memiliki komunikasi adaptif, integritas tinggi, serta dedikasi penuh untuk kemajuan perusahaan.
+      </div>
+
+      <div class="motivation-tags">
+        <span>✦ High Integrity</span>
+        <span>✦ Team Connector</span>
+        <span>✦ Continuous Learner</span>
+        <span>✦ Disciplined Action</span>
+      </div>
+
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="scrollToSection('projects')">Projects →</button>
+        <button class="btn btn-secondary" onclick="scrollToSection('contact')">Kontak ✉</button>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section-block">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-sub">Profil & Komitmen Kerja</p>
+
+      <div class="card">
+        <h3>Rizki Ardiansyah</h3>
+        <p>Lulusan SMK Desain Komunikasi Visual (DKV) yang tangguh, siap beradaptasi dalam tim, serta memiliki pengalaman operasional yang teratur dan disiplin.</p>
+        <button class="btn btn-primary" style="width: 100%;" onclick="openModal()">
+          Lihat Ringkasan CV 📄
+        </button>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section-block">
+      <h2 class="section-title">Projects & Experience</h2>
+      <p class="section-sub">Pengalaman Operasional & DKV</p>
+
+      <div class="card">
+        <h3>Finishing & Pendataan Dokumen</h3>
+        <p>Pengalaman Praktik Kerja Lapangan di Dafa Digital Printing dalam merapikan banner, mengelola dokumen, dan melayani pelanggan secara profesional.</p>
+      </div>
+
+      <div class="card">
+        <h3>Visual Communication & Branding</h3>
+        <p>Pengembangan identitas visual, perancangan media komunikasi, dan eksekusi materi promosi kreatif berbasis DKV.</p>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES SECTION -->
+    <section id="certs" class="section-block">
+      <h2 class="section-title">Sertifikat Digital</h2>
+      <p class="section-sub">Penghargaan & Pengakuan Resmi</p>
+
+      <div class="cert-card">
+        <div class="cert-badge">🏅 Sertifikat Kehormatan</div>
+        <div class="cert-title">Paskibra - Danton Terpopuler</div>
+        <div class="cert-desc">Penghargaan sebagai Danton Terpopuler se-Kecamatan Leuwiliang dalam ajang Kepemimpinan & Paskibra.</div>
+        <div class="cert-date">📅 Diterbitkan: 2 Juli 2024</div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-badge">🛡️ Sertifikat Pelatihan</div>
+        <div class="cert-title">Bela Negara</div>
+        <div class="cert-desc">Diberikan atas partisipasi dan penyelesaian seluruh rangkaian agenda Pelatihan Bela Negara.</div>
+        <div class="cert-date">📅 Diterbitkan: 2 Juli 2025</div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-badge">📜 Sertifikat Pengukuhan</div>
+        <div class="cert-title">Angkatan Sankara Dwi Pantara</div>
+        <div class="cert-desc">Secara resmi dikukuhkan sebagai bagian dari Angkatan Sankara Dwi Pantara atas dedikasi dan kepemimpinan.</div>
+        <div class="cert-date">📅 Dikukuhkan: 23 Mei 2025</div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section-block">
+      <h2 class="section-title">Hubungi Saya</h2>
+      <p class="section-sub">Siap Bergabung dengan Tim Anda</p>
+
+      <div class="contact-item">
+        <span>📧 ardiansyahkyky0@gmail.com</span>
+        <span class="contact-action" onclick="window.location.href='mailto:ardiansyahkyky0@gmail.com'">Mail</span>
+      </div>
+
+      <div class="contact-item">
+        <span>📱 0818-0210-2853</span>
+        <span class="contact-action" onclick="window.location.href='https://wa.me/6281802102853'">WhatsApp</span>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MODAL CV -->
+  <div id="cvModal" class="modal">
+    <div class="modal-content">
+      <h3>Curriculum Vitae Summary</h3>
+      <p><strong>Nama:</strong> Rizki Ardiansyah<br>
+      <strong>Pendidikan:</strong> SMK Bina Cendikia (DKV)<br>
+      <strong>Keahlian:</strong> Komunikasi, Disiplin, Kerjasama Tim, Operasional DKV<br>
+      <strong>Email:</strong> ardiansyahkyky0@gmail.com<br>
+      <strong>No HP:</strong> 081802102853</p>
+      <button class="btn btn-secondary" style="width: 100%;" onclick="closeModal()">Tutup</button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT ANIMASI & SCROLL -->
+  <script>
+    // Opening Screen Delay (Tampil heboh 1.8 detik)
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const welcome = document.getElementById('welcome-screen');
+        if (welcome) {
+          welcome.style.opacity = '0';
+          setTimeout(() => { welcome.style.display = 'none'; }, 800);
+        }
+      }, 1800);
+    });
+
+    // Navigasi Scroll
+    function scrollToSection(sectionId, btnElement) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      if (btnElement) {
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        btnElement.classList.add('active');
+      }
+    }
+
+    // Modal CV
+    function openModal() { document.getElementById('cvModal').style.display = 'flex'; }
+    function closeModal() { document.getElementById('cvModal').style.display = 'none'; }
+  </script>
+
+</body>
+</html>
